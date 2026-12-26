@@ -73,12 +73,13 @@ YUV422P = I422
 
 YUV = YCbCr
 
-
-YUV 4:2:2
+# YUV dencity
 
 YUV 4:2:0
 
 YUV 4:1:1
+
+YUV 4:2:2
 
 YUV 4:4:4
 
