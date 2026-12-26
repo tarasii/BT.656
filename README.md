@@ -71,6 +71,8 @@ YUV422P = [Y0, Y1, ...][Cb0, Cb1, ...][Cr0, Cr1, ...]
 
 YUV422P = I422
 
+YUV = YCbCr
+
 
 YUV 4:2:2
 
