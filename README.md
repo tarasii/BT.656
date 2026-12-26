@@ -41,6 +41,8 @@ or
     Cr =     0.5 * R - 0.4185 * G - 0.0813 * B + 128
 ```
 
+# available data order
+
 YUYV - Y0, Cb0, Y1, Cr0, ...
 
 YUY2 - Y0, Cb0, Y1, Cr0, ...
@@ -53,8 +55,13 @@ VYUY - Cr0, Y0, Cb0, Y1, ...
 
 U = Cb, V = Cr
 
+# plane formats
+
 YV16 = [Y0, Y1, ...][Cr0, Cr1, ...][Cb0, Cb1, ...]
+
 NV16 = [Y0, Y1, ...][Cb0, Cr0, Cb1, Cr1, ...]
+
 YUV422P = [Y0, Y1, ...][Cb0, Cb1, ...][Cr0, Cr1, ...]
+
 I422 = [Y0, Y1, ...][Cb0, Cb1, ...][Cr0, Cr1, ...]
 
