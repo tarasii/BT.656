@@ -8,7 +8,13 @@ YCbCr 4:2:2
 SAV (Start of Active Video) - FF 00 00 XY
 EAV (End of Active Video) 
 
-Cb0, Y0, Cr0, Y1, Cb1, Y2, Cr1, Y3...
+BT.656 - Cb0, Y0, Cr0, Y1, Cb1, Y2, Cr1, Y3, ...
+
+YCbCr 4:2:2 - Y0, Cb0, Y1, Cr0, Y2, Cb1, Y3, Cr1, ...
+
+YCbCr 4:1:1 - Cb0, Y0, Y1, Cr0, Y2, Y3, Cb1, Y4, Y5, Cr1, Y6, Y7, ...
+
+YCbCr 4:4:4 - Y0, Cb0, Cr0, Y1, Cb1, Cr1, ...
 
 YCbCr 4:2:2 to RGB
 ```
@@ -45,13 +51,13 @@ or
 
 YUYV - Y0, Cb0, Y1, Cr0, ...
 
-YUY2 - Y0, Cb0, Y1, Cr0, ...
-
 UYVY - Cb0, Y0, Cr0, Y1, ...
 
 YVYU - Y0, Cr0, Y1, Cb0, ...
 
 VYUY - Cr0, Y0, Cb0, Y1, ...
+
+YUYV = YUY2 = V422 = YUNV
 
 U = Cb, V = Cr
 
@@ -63,5 +69,14 @@ NV16 = [Y0, Y1, ...][Cb0, Cr0, Cb1, Cr1, ...]
 
 YUV422P = [Y0, Y1, ...][Cb0, Cb1, ...][Cr0, Cr1, ...]
 
-I422 = [Y0, Y1, ...][Cb0, Cb1, ...][Cr0, Cr1, ...]
+YUV422P = I422
+
+
+YUV 4:2:2
+
+YUV 4:2:0
+
+YUV 4:1:1
+
+YUV 4:4:4
 
