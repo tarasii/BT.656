@@ -440,11 +440,8 @@ def ycbcr_to_rgb_pix_pare_oob(p0, p1, x):
         Y = p0[0]
         Cb = p0[1]
         Cr = p1[1]
-    
-    #print(p0,p1,p0[0],p0[1],p1[0],p1[1],Cb,Cr)
 
     Y_tilda = Y - 16
-    #Y_tilda = Y 
     Cb_tilda = int(Cb) - 128
     Cr_tilda = int(Cr) - 128
     R = 1.164 * Y_tilda + 1.596 * Cr_tilda
@@ -459,17 +456,13 @@ def rgb_to_ycbcr_pix_pare(p0, p1):
     B = int(p0[0])
     G = int(p0[1])
     R = int(p0[2])
-    Y0 = (0.299 * R + 0.587 * G + 0.114 * B)
-    #Cb = round(0.564 * (B - Y0)+128)
-    #Cr = round(0.713 * (R - Y0)+128)
-    Y0 = round(Y0)
-    #Y0 =  round(0.299 * R + 0.587 * G + 0.114 * B)
-    Cb =  round(-0.1686 * R - 0.3311 * G + 0.5 * B + 128)
-    Cr = round(0.5 * R - 0.4185 * G - 0.0813 * B + 128)
+    Y0 = round(  0.299 * R +  0.587 * G +  0.114 * B)
+    Cb = round(-0.1686 * R - 0.3311 * G +    0.5 * B + 128)
+    Cr = round(    0.5 * R - 0.4185 * G - 0.0813 * B + 128)
     B = int(p1[0])
     G = int(p1[1])
     R = int(p1[2])
-    Y1 =  round(0.299 * R + 0.587 * G + 0.114 * B)
+    Y1 =  round( 0.299 * R +  0.587 * G +  0.114 * B)
     return [Y0, Cb, Y1, Cr]
 
 def ycbcr_to_rgb_oob(img):
@@ -520,7 +513,7 @@ for i in range(0,8):
     print(image[0, i * 80], image[0, i * 80 + 1])
 cv2.imshow("Displayed Image", image)
 
-#img_yuv = cv2.cvtColor(image, cv2.COLOR_RGB2YUV)
+#img_yuv = cv2.cvtColor(image, cv2.COLOR_BGR2YUV)
 #for i in range(0,8):
 #    print(img_yuv[0,i*80])
 
@@ -529,20 +522,7 @@ print(img_yuyv.shape)
 for i in range(0,8):
     print(img_yuyv[0, i * 80], img_yuyv[0, i * 80 + 1])
 
-#print(rgb_to_ycbcr_pix_pare([50,50,50],[50,50,50],0))
-#print(image[0,80],image[0,81])
-#ycbcr = rgb_to_ycbcr_pix_pare(image[0,80],image[0,81])
-#print(ycbcr)
-#print(ycbcr_to_rgb_pix_pare(ycbcr[0:2],ycbcr[2:4],0))
-#print(ycbcr_to_rgb_pix_pare(img_yuyv[0,80],img_yuyv[0,81],0))
-
-#[R, G, B] = ycbcr_to_rgb_pix_pare(img_yuyv[0, 0], img_yuyv[0, 1], 0)
-#print("0",R, G, B)
-#[R, G, B] = ycbcr_to_rgb_pix_pare(img_yuyv[0, 80], img_yuyv[0, 81], 81)
-#print("81",R, G, B)
-
 #cv2.waitKey(1000)
-#cv2.imshow("Displayed Image", img_yuyv)
 out_image = ycbcr_to_rgb(img_yuyv)
 for i in range(0,8):
     print(out_image[0, i * 80], image[0, i * 80 + 1])
